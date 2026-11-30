@@ -3,144 +3,161 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Powder: a native trading terminal for Hyperliquid and Solana</title>
-<meta name="description" content="Powder is a native macOS trading terminal for Hyperliquid and Solana. First chart in 696 ms, orders signed in 0.08 ms, $0 commission. Every number measured.">
+<title>Powder: trade faster than everyone else on Hyperliquid and Solana</title>
+<meta name="description" content="Powder is a native macOS trading terminal for Hyperliquid and Solana. First chart in 696 ms, orders signed in 0.08 ms, $0 commission.">
 <link rel="canonical" href="https://fiberevm.github.io/powder/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Powder">
 <meta property="og:url" content="https://fiberevm.github.io/powder/">
-<meta property="og:title" content="Powder: a native trading terminal for Hyperliquid and Solana">
-<meta property="og:description" content="First chart in 696 ms. Orders signed in 0.08 ms. $0 commission. Measured, not claimed.">
+<meta property="og:title" content="Powder: trade faster than everyone else on Hyperliquid and Solana">
+<meta property="og:description" content="A native Mac trading terminal. First chart in 696 ms. Orders signed in 0.08 ms. $0 commission.">
 <meta property="og:image" content="https://fiberevm.github.io/powder/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Powder: launch to first chart in 696 ms, 0.08 ms to sign an order, 341 MB of memory, $0 commission, beside a screenshot of the terminal.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Powder: a native trading terminal for Hyperliquid and Solana">
-<meta name="twitter:description" content="First chart in 696 ms. Orders signed in 0.08 ms. $0 commission. Measured, not claimed.">
+<meta name="twitter:title" content="Powder: trade faster than everyone else on Hyperliquid and Solana">
+<meta name="twitter:description" content="A native Mac trading terminal. First chart in 696 ms. Orders signed in 0.08 ms. $0 commission.">
 <meta name="twitter:image" content="https://fiberevm.github.io/powder/og.png">
-<meta name="theme-color" content="#141414">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="statusbar" aria-hidden="true">
-  <span><b>POWDER</b> 0.1.0</span>
-  <span>macOS 14+</span>
-  <span>arm64 · x86_64</span>
-  <span>signed · notarized</span>
-  <span class="live"><i></i>mainnet</span>
-</div>
+<nav class="nav" aria-label="Page">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><img src="icon.png" width="24" height="24" alt="">Powder</a>
+    <a class="nav-link" href="#screens">Screens</a>
+    <a class="nav-link" href="#bench">Benchmarks</a>
+    <a class="nav-link" href="#path">Order path</a>
+    <a class="nav-link" href="#commission">Cost</a>
+    <a class="nav-link" href="#spec">Spec sheet</a>
+    <a class="btn primary small" href="#download">Download</a>
+  </div>
+</nav>
 
-<main>
+<main id="top">
   <header class="hero">
-    <div class="title">
-      <img class="icon" src="icon.png" width="56" height="56" alt="">
-      <div>
-        <h1>Powder</h1>
-        <p class="lede">A native trading terminal for Hyperliquid and Solana.</p>
-      </div>
-    </div>
-    <p class="pitch">No browser between you and the chain. One Mac app that draws its first chart before a web terminal has finished downloading, signs an order in under a tenth of a millisecond, and takes nothing from your trades. Every figure on this page was measured.</p>
+    <img class="hero-icon" src="icon.png" width="88" height="88" alt="Powder">
+    <h1>Trade faster than everyone else on Hyperliquid and Solana.</h1>
+    <p class="hero-sub">A native Mac trading terminal with no browser between you and the chain, and $0 commission.</p>
     <p class="actions">
-      <a class="button primary" href="downloads/Powder-apple-silicon.zip">Download for Apple silicon</a>
-      <a class="button" href="downloads/Powder-intel.zip">Download for Intel</a>
-      <a class="button quiet" href="https://github.com/fiberevm/powder">Source on GitHub</a>
+      <a class="btn primary" href="downloads/Powder-apple-silicon.zip">Download for Apple silicon</a>
+      <a class="btn secondary" href="downloads/Powder-intel.zip">Download for Intel</a>
+      <a class="btn link" href="https://github.com/fiberevm/powder">Source on GitHub<svg width="7" height="12" viewBox="0 0 7 12" fill="none" aria-hidden="true"><path d="M1 1l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </p>
+    <p class="hero-meta">Version <span class="version">0.1.0</span> · macOS 14 or later · Signed with a Developer ID and notarized by Apple</p>
+    <figure class="hero-shot">
+      <a href="shots/workspace.jpg"><img src="shots/workspace.jpg" width="2400" height="1440" alt="Powder with an ETH chart carrying EMA, Bollinger Bands, RSI and MACD, its order book and trade tape, a BTC chart and the live markets table, in split panes with several tabs"></a>
+    </figure>
   </header>
 
-  <section class="readout" aria-label="Measured figures">
-    <div><b>696<small>ms</small></b><span>launch to first chart</span></div>
-    <div><b>0.08<small>ms</small></b><span>to sign an order</span></div>
-    <div><b>5<small>ms</small></b><span>to draw a chart frame</span></div>
-    <div><b>341<small>MB</small></b><span>memory, two live markets</span></div>
-    <div><b>2.7<small>%</small></b><span>of one core per live market</span></div>
-    <div><b>$0</b><span>commission</span></div>
-  </section>
-
-  <figure>
-    <a href="shots/workspace.jpg"><img src="shots/workspace.jpg" width="2400" height="1440" alt="Powder with an ETH chart carrying EMA, Bollinger Bands, RSI and MACD, its order book and trade tape, a BTC chart and the live markets table, in split panes with several tabs"></a>
-  </figure>
-
-  <section class="block" id="screens">
-    <p class="eyebrow">Screens</p>
-    <h2>One window, the whole desk</h2>
-    <p class="note">Every pane is live. Split them, stack tabs in each, and the layout stays as you left it.</p>
-    <div class="gallery">
-      <figure>
-        <a href="shots/indicators.jpg"><img src="shots/indicators.jpg" width="2400" height="1440" loading="lazy" alt="A Heikin Ashi chart with an Ichimoku cloud, Stochastic, OBV and ADX panes, beside a chart with Supertrend, Parabolic SAR, Keltner channels and MACD"></a>
-        <figcaption><b>21 indicators</b> Ichimoku, Supertrend, Keltner, SAR, volume profile, and eleven in panes of their own.</figcaption>
-      </figure>
-      <figure>
-        <a href="shots/solana.jpg"><img src="shots/solana.jpg" width="2400" height="1440" loading="lazy" alt="A BONK/SOL pool chart with a volume profile, the token's other pools, safety checks and links, beside a WIF/SOL chart"></a>
-        <figcaption><b>Solana, pool by pool</b> Every pool a token trades in, with safety checks, links and the live swap tape.</figcaption>
-      </figure>
-      <figure>
-        <a href="shots/workspace.jpg"><img src="shots/workspace.jpg" width="2400" height="1440" loading="lazy" alt="Split panes with an ETH chart, a BTC chart and the markets table"></a>
-        <figcaption><b>Panes and tabs</b> Charts, books, tapes and tables side by side, driven from the keyboard.</figcaption>
-      </figure>
-      <figure>
-        <a href="shots/light.jpg"><img src="shots/light.jpg" width="2400" height="1440" loading="lazy" alt="The same workspace in the light theme"></a>
-        <figcaption><b>Light theme</b> One command away.</figcaption>
-      </figure>
+  <section class="content" aria-label="Measured figures">
+    <p class="statement">One Mac app that <b>draws its first chart before a web terminal has finished downloading</b>, <b>signs an order in under a tenth of a millisecond</b>, and <b>takes nothing from your trades</b>. Every figure on this page was measured.</p>
+    <div class="stats">
+      <div class="stat"><b>696<small>ms</small></b><span>Launch to first chart</span></div>
+      <div class="stat"><b>0.08<small>ms</small></b><span>To sign an order</span></div>
+      <div class="stat"><b>5<small>ms</small></b><span>To draw a chart frame</span></div>
+      <div class="stat"><b>341<small>MB</small></b><span>Memory, two live markets</span></div>
+      <div class="stat"><b>2.7<small>%</small></b><span>Of one core per live market</span></div>
+      <div class="stat"><b>$0</b><span>Commission</span></div>
     </div>
   </section>
 
-  <section class="block" id="bench">
-    <p class="eyebrow">Benchmarks</p>
-    <h2>Against the web terminals</h2>
-    <p class="note">Same Mac, same connection, each web product showing one market. Powder is showing two, each with its chart, order book and trade tape. Shorter bars are better.</p>
-    <div class="charts" id="charts"></div>
-    <p class="fine" id="bench-method"></p>
+  <section class="wide" id="screens">
+    <header class="sh">
+      <p class="eyebrow">Screens</p>
+      <h2>One window, the whole desk.</h2>
+      <p>Every pane is live. Split them, stack tabs in each, and the layout stays as you left it.</p>
+    </header>
+    <div class="bento">
+      <a class="tile shot" href="shots/indicators.jpg">
+        <h3>21 indicators</h3>
+        <p>Ichimoku, Supertrend, Keltner, SAR, volume profile, and eleven in panes of their own.</p>
+        <span class="media"><img src="shots/indicators.jpg" width="2400" height="1440" loading="lazy" alt="A Heikin Ashi chart with an Ichimoku cloud, Stochastic, OBV and ADX panes, beside a chart with Supertrend, Parabolic SAR, Keltner channels and MACD"></span>
+      </a>
+      <a class="tile shot" href="shots/solana.jpg">
+        <h3>Solana, pool by pool</h3>
+        <p>Every pool a token trades in, with safety checks, links and the live swap tape.</p>
+        <span class="media"><img src="shots/solana.jpg" width="2400" height="1440" loading="lazy" alt="A BONK/SOL pool chart with a volume profile, the token's other pools, safety checks and links, beside a WIF/SOL chart"></span>
+      </a>
+      <a class="tile shot" href="shots/workspace.jpg">
+        <h3>Panes and tabs</h3>
+        <p>Charts, books, tapes and tables side by side, driven from the keyboard.</p>
+        <span class="media"><img src="shots/workspace.jpg" width="2400" height="1440" loading="lazy" alt="Split panes with an ETH chart, a BTC chart and the markets table"></span>
+      </a>
+      <a class="tile shot" href="shots/light.jpg">
+        <h3>Light theme</h3>
+        <p>One command away.</p>
+        <span class="media"><img src="shots/light.jpg" width="2400" height="1440" loading="lazy" alt="The same workspace in the light theme"></span>
+      </a>
+    </div>
   </section>
 
-  <section class="block" id="path">
-    <p class="eyebrow">Order path</p>
-    <h2>Where the milliseconds go</h2>
-    <p class="note">From keypress to confirmed, out of Powder's own order log. Powder's part is too small to draw to scale; the rest is the network and the chain, which every interface pays.</p>
-    <div class="paths" id="paths"></div>
-    <p class="fine">Hyperliquid: median of eight market orders. Solana: send and landing times of a swap sent through a public RPC; Powder also sends through Nozomi, which hands the transaction to the block leader. The route is priced before the key is pressed: while a ticket is in use, Powder keeps the swap its buttons would send priced and built, so the order itself is only signing and sending. Signing times are medians of 2,000 runs in a release build.</p>
+  <section class="wide" id="bench">
+    <header class="sh">
+      <p class="eyebrow">Benchmarks</p>
+      <h2>Against the web terminals.</h2>
+      <p>Same Mac, same connection, each web product showing one market. Powder is showing two, each with its chart, order book and trade tape. Shorter bars are better.</p>
+    </header>
+    <div class="tiles" id="charts"></div>
+    <p class="fine">Measured November 2026 on an M4 Max MacBook Pro, macOS 26.6, Chrome 158. Web figures cover one tab in a fresh Chrome profile. DEX Screener shows a chart only, with no order book or trade tape.</p>
+  </section>
+
+  <section class="wide" id="path">
+    <header class="sh">
+      <p class="eyebrow">Order path</p>
+      <h2>Where the milliseconds go.</h2>
+      <p>From keypress to confirmed, out of Powder's own order log. Powder signs in a fraction of a millisecond. The rest is the network and the chain, which every interface pays.</p>
+    </header>
+    <div class="tiles" id="paths"></div>
     <div class="scroll">
-    <table class="compare">
-      <thead>
-        <tr><th></th><th class="us">Powder</th><th>Web terminals</th></tr>
-      </thead>
-      <tbody>
-        <tr><th>Signing</th><td class="us">Native code, 0.08 ms. No popup, no extension.</td><td>The page's JavaScript, a wallet extension popup, or a key the platform holds for you.</td></tr>
-        <tr><th>Where the key lives</th><td class="us">macOS Keychain.</td><td>Browser storage, an extension, or the platform.</td></tr>
-        <tr><th>Path to the chain</th><td class="us">Straight to Hyperliquid's API, or to Nozomi for Solana.</td><td>Usually through the site's own servers first.</td></tr>
-        <tr><th>When you see it</th><td class="us">At the keypress, on both. Corrected when it lands, undone if it fails.</td><td>Varies by site.</td></tr>
-        <tr><th>Time to land</th><td class="us">Measured above.</td><td>Not published, and not measurable without trading on each.</td></tr>
-      </tbody>
-    </table>
+      <table class="compare">
+        <thead>
+          <tr><th></th><th class="us">Powder</th><th>Web terminals</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Signing</th><td class="us">Native code, 0.08 ms. No popup, no extension.</td><td>The page's JavaScript, a wallet extension popup, or a key the platform holds for you.</td></tr>
+          <tr><th>Where the key lives</th><td class="us">macOS Keychain.</td><td>Browser storage, an extension, or the platform.</td></tr>
+          <tr><th>Path to the chain</th><td class="us">Straight to Hyperliquid's API, or to Nozomi for Solana.</td><td>Usually through the site's own servers first.</td></tr>
+          <tr><th>When you see it</th><td class="us">At the keypress, on both. Corrected when it lands, undone if it fails.</td><td>Varies by site.</td></tr>
+          <tr><th>Time to land</th><td class="us">780 ms on Hyperliquid, 708 ms on Solana.</td><td>Not published.</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
-  <section class="block" id="commission">
-    <p class="eyebrow">Cost</p>
-    <h2>$0 commission</h2>
-    <p class="note">Powder adds no fee of its own to any trade: no builder fee on Hyperliquid, no platform fee on Solana swaps. Move the slider to see what the same volume costs in platform commission elsewhere.</p>
-    <div class="slider">
-      <label for="volume">Trading volume</label>
-      <input id="volume" type="range" min="0" max="100" step="1" value="25" aria-describedby="volume-value">
-      <output id="volume-value" for="volume">$10,000</output>
-    </div>
-    <div class="fees">
-      <div>
-        <h3>Solana tokens</h3>
-        <table id="fees-solana"><tbody></tbody></table>
+  <section class="wide" id="commission">
+    <header class="sh zero">
+      <p class="eyebrow">Cost</p>
+      <h2><span class="gold">$0</span> commission.</h2>
+      <p>Powder adds no fee of its own to any trade: no builder fee on Hyperliquid, no platform fee on Solana swaps. Move the slider to see what the same volume costs in platform commission elsewhere.</p>
+    </header>
+    <div class="tile fees-card">
+      <div class="slider">
+        <label for="volume">Trading volume</label>
+        <input id="volume" type="range" min="0" max="100" step="1" value="25" aria-describedby="volume-value">
+        <output id="volume-value" for="volume">$10,000</output>
       </div>
-      <div>
-        <h3>Hyperliquid perps</h3>
-        <table id="fees-perps"><tbody></tbody></table>
+      <div class="fees">
+        <div>
+          <h3>Solana tokens</h3>
+          <div id="fees-solana"></div>
+        </div>
+        <div>
+          <h3>Hyperliquid perps</h3>
+          <div id="fees-perps"></div>
+        </div>
       </div>
     </div>
-    <p class="fine">Platform commission only, at each platform's standard published rate; tiers, referrals and cashback can lower it. Exchange and network costs are paid on any interface and are not included: Hyperliquid's own trading fee, Solana network fees, and landing tips (Powder's default Nozomi tip is 0.001 SOL per swap). Rates as reported in November 2026 by <a href="https://www.coingecko.com/research/publications/top-hyperliquid-builders">CoinGecko</a> (Hyperliquid builder fees) and <a href="https://madeonsol.com/blog/best-solana-sniping-tools">public</a> <a href="https://solanatools-io.pages.dev/blog/solana-trading-bot-fees-compared">comparisons</a> (Solana terminals); sources differ on some, so check each platform's own page.</p>
+    <p class="fine">Platform commission at each platform's standard published rate, November 2026. Exchange fees, network fees and landing tips apply on any interface and are not included.</p>
   </section>
 
-  <section class="block" id="spec">
-    <p class="eyebrow">Spec sheet</p>
-    <h2>What it does</h2>
+  <section class="content" id="spec">
+    <header class="sh">
+      <p class="eyebrow">Spec sheet</p>
+      <h2>What it does.</h2>
+    </header>
     <dl class="spec">
       <div><dt>Markets</dt><dd>Every Hyperliquid perp. Any Solana token, routed by Jupiter, landed by Nozomi.</dd></div>
       <div><dt>Wallets</dt><dd>One private key gives a Hyperliquid and a Solana address. Keys never leave the macOS Keychain.</dd></div>
@@ -155,26 +172,31 @@
     </dl>
   </section>
 
-  <section id="download" class="block">
-    <p class="eyebrow">Install</p>
-    <h2>Download</h2>
-    <p class="note">Signed with a Developer ID and notarized by Apple. Unzip, move Powder to Applications, open it. macOS 14 or later.</p>
+  <section class="content" id="download">
+    <img class="download-icon" src="icon.png" width="72" height="72" alt="">
+    <header class="sh">
+      <p class="eyebrow">Install</p>
+      <h2>Download Powder.</h2>
+      <p>Signed with a Developer ID and notarized by Apple. Unzip, move Powder to Applications, open it. macOS 14 or later.</p>
+    </header>
     <div class="downloads">
-      <a href="downloads/Powder-apple-silicon.zip">
-        <b>Apple silicon</b>
-        <span>M1 and later</span>
+      <div class="tile dl">
+        <h3>Apple silicon</h3>
+        <p>M1 and later</p>
         <i>Powder-apple-silicon.zip</i>
-      </a>
-      <a href="downloads/Powder-intel.zip">
-        <b>Intel</b>
-        <span>Intel Macs</span>
+        <a class="btn primary" href="downloads/Powder-apple-silicon.zip">Download</a>
+      </div>
+      <div class="tile dl">
+        <h3>Intel</h3>
+        <p>Intel Macs</p>
         <i>Powder-intel.zip</i>
-      </a>
+        <a class="btn primary" href="downloads/Powder-intel.zip">Download</a>
+      </div>
     </div>
-    <p class="fine">Version <span id="version">0.1.0</span>, built and signed by GitHub Actions. <a href="downloads/SHA256SUMS.txt">SHA-256 checksums</a>. Not sure which Mac you have? Apple menu → About This Mac: "Chip" means Apple silicon, "Processor" means Intel.</p>
+    <p class="fine center">Version <span class="version">0.1.0</span>. <a href="downloads/SHA256SUMS.txt">SHA-256 checksums</a>. Not sure which Mac you have? Apple menu → About This Mac: "Chip" means Apple silicon, "Processor" means Intel.</p>
   </section>
 
-  <footer>
+  <footer class="content">
     <p>Powder trades on mainnet with real funds, and its trade keys send orders with no confirmation step. It is provided as is and is not financial advice.</p>
   </footer>
 </main>

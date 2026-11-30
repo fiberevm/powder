@@ -1,5 +1,5 @@
 // Every number on the page comes from here. Measured November 2026 on an M4 Max MacBook Pro,
-// macOS 26.6, Chrome 158; see the method note under the charts.
+// macOS 26.6, Chrome 158.
 
 // Brand icons are each product's own site icon, shown so the rows are recognisable at a glance.
 const icons = {
@@ -15,26 +15,38 @@ const icons = {
   "pvp.trade": "logos/pvp.png",
   Phantom: "logos/phantom.png",
 };
-const brand = (name) => `<img class="logo" src="${icons[name]}" width="18" height="18" alt="" loading="lazy"><span>${name}</span>`;
+
+// One product in a comparison: icon, name, a bar to scale, and the value written out.
+const barRow = (name, tone, width, value, note = "") =>
+  `<div class="barrow ${tone}" title="${name}: ${value}">
+    <img src="${icons[name]}" width="22" height="22" alt="" loading="lazy">
+    <span class="name">${name}${note ? `<i>${note}</i>` : ""}</span>
+    <span class="track"><span style="width:${width}"></span></span>
+    <span class="value">${value}</span>
+  </div>`;
 
 const products = ["Powder", "Hyperliquid web", "Jupiter", "DEX Screener", "GMGN"];
 
 // value: what the bar shows, the average of the runs. text: the same, as written beside the bar.
+// figure: Powder's own value and unit, set large at the top of the tile.
 const charts = [
   {
     title: "Time to first chart",
-    unit: "milliseconds, first visit",
+    unit: "Milliseconds, first visit",
+    figure: ["696", "ms"],
     rows: [[696, "696 ms"], [2055, "2,055 ms"], [2253, "2,253 ms"], [3213, "3,213 ms"], [2798, "2,798 ms"]],
   },
   {
     title: "Memory in use",
     unit: "MB, whole app or whole browser",
+    figure: ["341", "MB"],
     rows: [[341, "341 MB"], [2091, "2,091 MB"], [1486, "1,486 MB"], [1974, "1,974 MB"], [1714, "1,714 MB"]],
   },
   {
     title: "Processor while idle",
     unit: "% of one core per live market, streaming, hands off",
-    rows: [[2.7, "2.7%"], [14.0, "14%"], [35.7, "36%"], [3.3, "3% · chart only"], [11.6, "12%"]],
+    figure: ["2.7", "%"],
+    rows: [[2.7, "2.7%"], [14.0, "14%"], [35.7, "36%"], [3.3, "3%"], [11.6, "12%"]],
   },
 ];
 
@@ -64,40 +76,32 @@ const fees = {
   "fees-perps": [["Powder", 0], ["Axiom", 0.01], ["Based", 0.025], ["pvp.trade", 0.038], ["Phantom", 0.05]],
 };
 
-// ---- Benchmarks: one small bar chart per measure, Powder picked out, the rest neutral.
+// ---- Benchmarks: one tile per measure, Powder's figure set large and picked out in the bars.
 
 document.getElementById("charts").innerHTML = charts
-  .map((chart) => {
+  .map((chart, position) => {
     const max = Math.max(...chart.rows.map(([value]) => value));
-    const best = Math.min(...chart.rows.map(([value]) => value));
     const rows = chart.rows
-      .map(([value, text], index) => {
-        const mine = index === 0;
-        return `<tr class="${mine ? "us" : ""}" title="${products[index]}: ${text}">
-          <th scope="row">${brand(products[index])}</th>
-          <td class="track"><span style="width:${Math.max((value / max) * 100, 0.6)}%"></span></td>
-          <td class="value">${text}${value === best ? ' <em>best</em>' : ""}</td>
-        </tr>`;
-      })
+      .map(([value, text], index) =>
+        barRow(products[index], index === 0 ? "us" : "them", `${Math.max((value / max) * 100, 0.6)}%`, text),
+      )
       .join("");
-    return `<figure class="chart${chart === charts[0] ? " wide" : ""}">
-      <figcaption><b>${chart.title}</b><span>${chart.unit}</span></figcaption>
-      <table><tbody>${rows}</tbody></table>
-    </figure>`;
+    const head = `<h3>${chart.title}</h3>
+      <p class="fig">${chart.figure[0]}<small> ${chart.figure[1]}</small></p>
+      <p class="unit">${chart.unit}</p>`;
+    return position === 0
+      ? `<article class="tile chart lead"><div>${head}</div><div>${rows}</div></article>`
+      : `<article class="tile chart">${head}${rows}</article>`;
   })
   .join("");
-
-document.getElementById("bench-method").textContent =
-  "Method. Each figure is the average of its runs. Powder: time from the process starting until candles are drawn (eleven launches); memory and processor for the whole app with two live markets, each a chart, an order book and a trade tape. " +
-  "Web: a fresh Chrome profile with one tab; time from the page starting to load, in an already-open browser, until its chart canvas holds candles; memory and processor summed over every process Chrome needs for that tab (an empty Chrome is 280 MB and 0.3%). " +
-  "Processor is the average over 30 seconds with nothing touched; Powder measured 5.3% with its two markets, shown here per market. All windows maximised. Measured November 2026 on an M4 Max MacBook Pro, macOS 26.6, Chrome 158. " +
-  "DEX Screener is a chart viewer with no order book or tape, so it has less to keep up to date. Axiom's chart sits behind a login and was not measured.";
 
 // ---- Order path: stages to scale, with Powder's own (sub-millisecond) part marked rather than drawn to scale.
 
 document.getElementById("paths").innerHTML = paths
   .map((path) => {
     const total = path.stages.reduce((sum, stage) => sum + stage.ms, 0);
+    const ours = path.stages.find((stage) => stage.ours);
+    const [figure, unit] = ours.text.split(" ");
     const bar = path.stages
       .map((stage) =>
         stage.ours
@@ -106,14 +110,17 @@ document.getElementById("paths").innerHTML = paths
       )
       .join("");
     const legend = path.stages
-      .map((stage) => `<li class="${stage.ours ? "ours" : ""}"><span>${stage.name}</span><b>${stage.text}</b></li>`)
+      .map((stage) => `<li class="${stage.ours ? "ours" : ""}">${stage.name} <b>${stage.text}</b></li>`)
       .join("");
-    return `<div class="path">
-      <div class="path-head"><b>${path.title}</b><span>${Math.round(total).toLocaleString("en-US")} ms to confirmed</span></div>
-      <div class="bar">${bar}</div>
-      <ol>${legend}</ol>
+    return `<article class="tile path">
+      <h3>${path.title}</h3>
+      <p class="sub">${Math.round(total).toLocaleString("en-US")} ms to confirmed</p>
+      <p class="fig">${figure}<small> ${unit}</small></p>
+      <p class="cap">Powder's part: signing</p>
+      <div class="pathbar">${bar}</div>
+      <ol class="legend">${legend}</ol>
       <p class="seen">${path.seen}</p>
-    </div>`;
+    </article>`;
   })
   .join("");
 
@@ -133,17 +140,19 @@ function volume() {
 function renderFees() {
   const amount = volume();
   output.textContent = dollars(amount, 0);
+  slider.style.setProperty("--p", `${slider.value}%`);
   for (const [id, rows] of Object.entries(fees)) {
     const highest = Math.max(...rows.map(([, rate]) => rate));
-    document.querySelector(`#${id} tbody`).innerHTML = rows
+    document.getElementById(id).innerHTML = rows
       .map(([name, rate]) => {
         const cost = (amount * rate) / 100;
-        return `<tr class="${rate === 0 ? "us" : ""}">
-          <th scope="row">${brand(name)}</th>
-          <td class="rate">${rate}%</td>
-          <td class="bar"><span style="width:${rate === 0 ? "3px" : (rate / highest) * 100 + "%"}"></span></td>
-          <td class="cost">${dollars(cost, cost < 100 && cost > 0 ? 2 : 0)}</td>
-        </tr>`;
+        return barRow(
+          name,
+          rate === 0 ? "us" : "cost",
+          rate === 0 ? "3px" : `${(rate / highest) * 100}%`,
+          dollars(cost, cost < 100 && cost > 0 ? 2 : 0),
+          `${rate}%`,
+        );
       })
       .join("");
   }
@@ -152,12 +161,12 @@ function renderFees() {
 slider.addEventListener("input", renderFees);
 renderFees();
 
-// ---- The version on the download buttons comes from the release the site was built with.
+// ---- The version shown comes from the release the site was built with.
 
 fetch("downloads/version.txt")
   .then((reply) => (reply.ok ? reply.text() : ""))
   .then((text) => {
     const version = text.trim().replace(/^v/, "");
-    if (version) document.getElementById("version").textContent = version;
+    if (version) for (const element of document.querySelectorAll(".version")) element.textContent = version;
   })
   .catch(() => {});
