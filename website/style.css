@@ -112,7 +112,6 @@ h1 {
   text-wrap: balance;
 }
 .actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px; margin: 38px 20px 0; }
-.hero-meta { margin: 22px 20px 0; font-size: 12px; color: var(--faint); }
 .hero-shot { position: relative; width: min(100% - 40px, var(--wide)); margin: clamp(48px, 6vw, 72px) auto 0; }
 .hero-shot::before {
   content: "";
